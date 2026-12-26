@@ -1,0 +1,19 @@
+positive polynomial (16, 6) terms 116
+positive polynomial (6, 2) terms 21
+positive polynomial (6, 2) terms 21
+Hessian row gap -2 x*(x + 2)*(36*x**2 + 72*x + 29)/(4*(2*x + 1)**2*(2*x + 3)**2)
+Hessian row gap 2 (52*x**4 + 208*x**3 + 289*x**2 + 162*x + 32)/(4*(2*x + 1)**2*(2*x + 3)**2)
+third and fourth order paths (2*a**2*r + a*b*l + a*b*r + 2*b**2*l)/2 a**2*b**2/2
+comparison trial 0.16 0.1696 ratio 0.16315620483150667 Fourier lines 17
+comparison trial 0.03 0.0318 ratio 0.030265608846029406 Fourier lines 16
+comparison trial 0.12 0.1272 ratio 0.12217039952349944 Fourier lines 17
+comparison trial 0.21 0.2226 ratio 0.2142555865474073 Fourier lines 18
+comparison trial 0.249 0.26394 ratio 0.25389948691502284 Fourier lines 18
+excluded at b=0.038, certified subintervals 81
+stable at b=0.060, test determinant -269.36071261671066
+polynomial moments agree on five examples, 30 negative tests rejected
+exclusion and inclusion tests do not pass with amplitudes exchanged
+ODE 0.038 multipliers ['(0.26198996+0.70497964j)', '(0.26198996-0.70497964j)', '(0.46317845+1.24635074j)', '(0.46317845-1.24635074j)']
+ODE 0.06 multipliers ['(0.12691568+0.99191351j)', '(0.12691568-0.99191351j)', '(0.54528716+0.83824932j)', '(0.54528716-0.83824932j)']
+three small-repulsion Schur comparisons within 1e-16
+three direct Hessian comparisons within 1e-13

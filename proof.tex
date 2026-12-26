@@ -1,0 +1,324 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\usepackage[scaled=.93]{helvet}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={Driving a repulsive quadratic trap},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{green}MECHANICS \quad / \quad ROTATING SADDLES}
+\fancyhead[R]{\sffamily\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\sffamily\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\erf}{erf}\DeclareMathOperator{\erfc}{erfc}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\rms}{\operatorname{rms}}
+{\Huge\bfseries\color{ink}Driving a repulsive quadratic trap\par}
+\medskip
+{\large Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST)}
+\par Equal contributions. Research note for review, 26 December 2026.
+
+\subt{Does uniform rotation reach the first bounded motion at least cost?}
+A planar particle experiences isotropic repulsion and a periodic quadrupole force of zero time average. Its complex position $z=X+iY$ obeys
+\[
+ z''=kz-q(t)\overline z,\qquad 0<k<1/4,\qquad
+ q(t+2\pi)=q(t),\quad \av q=0 .
+\]
+Minimize the mean square $\av{|q|^2}$ needed for at least one nonzero trajectory bounded on the entire time axis. A rotating saddle $q(t)=\sqrt k\,e^{it}$ does this at cost $k$. Is the infimum $P(k)$ always equal to $k$?
+
+We obtain the following partial results for review.
+\begin{itemize}
+\item There is an equivalent sharp bilinear inequality for periodic functions. Strict failure has a finite rational witness at some $k$.
+\item Uniform rotation reaches the sharp peak-gradient threshold. It minimizes mean square within the entire first-harmonic family. Fixed axes cannot improve the cost, even with higher harmonics.
+\item At each fixed $k$ the rotating solution is locally optimal in the full space of drives. For all sufficiently small $k>0$ we obtain global optimality.
+\end{itemize}
+\begin{center}
+\includegraphics[width=.99\linewidth]{band.png}
+\end{center}
+At $k=0.16$ two nearby elliptic drives exhibit opposite outcomes. Section 11 certifies the labels using interval estimates for infinite matrices. The dashed curve illustrates the threshold, where some trajectories can grow.
+
+\page{1 \quad Model and spectral condition}
+Angles and frequencies refer to a period of $2\pi$. Brackets denote normalized period average and all $L^2$ norms use this measure. Take $q\in L^2_{\rm per}(\C)$ of zero mean. In real coordinates the quadrupole part subtracted from $kI$ is
+\[
+ Q(t)=\begin{pmatrix}\operatorname{Re}q&\operatorname{Im}q\\
+       \operatorname{Im}q&-\operatorname{Re}q\end{pmatrix}.
+\]
+Thus $|q|$ is the force gradient amplitude. The cost $P(k)$ is the infimum of its mean square. We ask for one nontrivial bounded trajectory. The value at which all trajectories remain bounded need not coincide with this first condition for a particular waveform.
+
+Over a period the linear evolution is well defined even for integrable coefficients. Bounded position on $\R$ implies bounded velocity, by integrating the acceleration over unit intervals and using the bounded difference of positions. A nonzero bounded orbit of the invertible period map in both time directions exists exactly when some multiplier has modulus one. Indeed consider its Jordan form and take a real or imaginary part of a corresponding complex eigenmotion.
+
+\subt{Bloch fibers}
+Complexify both coordinates, and use the unitary basis change from $X,Y$ to $(X+iY,X-iY)/\sqrt2$. A multiplier $e^{2\pi i\nu}$ corresponds, after removal of $e^{i\nu t}$, to a kernel of the Hermitian operator
+\[
+ \HH_\nu(q)=\begin{pmatrix}D&-q\\-\bar q&D\end{pmatrix},
+ \qquad D=(-i\partial_t+\nu)^2+k,\quad D_n=(n+\nu)^2+k
+\]
+on periodic pairs $(u,v)$. Products with $L^2$ potentials are understood as forms on $H^1$. Weak solutions have $L^2$ second derivatives by the one-dimensional embedding. By complex conjugation in real coordinates and integer shifts it suffices to consider $0\le\nu\le1/2$.
+
+Each form has a lowest eigenvalue varying continuously in $(\nu,q)$. For instance a normalized minimizing sequence is bounded in $H^1$ since the potential term is bounded by a constant times $\norm q_2(1+\norm{(u',v')}_2)$ by the fundamental theorem of calculus. The same estimate works locally uniformly. Use weak compactness, uniform convergence along subsequences and fixed test functions for the reverse bound.
+
+\page{2 \quad Exact reduction to a product inequality}
+Write $E_\nu(u)=\av{\bar u D u}$ in the form sense and
+$\Var h=\av{|h|^2}-|\av h|^2$. Then
+\[
+ \boxed{P(k)=\inf_{\nu,u,v}
+  \frac{E_\nu(u)E_\nu(v)}{\Var(u\bar v)} .}
+\]
+Here $0\le\nu\le1/2$, $u,v\in H^1_{\rm per}(\C)$ and the variance must be positive. For any nonpositive direction of $\HH_\nu$, centering and Cauchy--Schwarz give
+\[
+ E_\nu(u)+E_\nu(v)
+ \le 2\operatorname{Re}\av{q\bar u v}
+ \le 2\norm q_2\sqrt{\Var(u\bar v)} .
+\]
+Conversely scale $u,v$ separately by positive numbers to equalize the two energies, and take $q$ proportional to $u\bar v-\av{u\bar v}$ with squared norm equal to the quotient. This gives a direction of form value zero. If the lowest eigenvalue is negative, decrease the drive continuously to zero, reaching a kernel at no greater cost.
+
+A minimizing pair exists. Normalize both energies to one and maximize the variance. The energies control $H^1$ uniformly at fixed $k$, so compactness gives a maximizing limit with energies at most one. The maximum is positive, and rescaling shows both energies must equal one. In particular $P(k)>0$.
+
+\subt{Finite witnesses}
+If the conjectured inequality
+\[
+ k\Var(u\bar v)\ \le\ E_\nu(u)E_\nu(v)
+\]
+fails, replace each Fourier coefficient by its absolute value. The energies are unchanged and each nonconstant coefficient of the product can only increase in modulus, by the triangle inequality for its correlation sum. Fourier truncation and rational approximation now give a strict failure with rational $k,\nu$ and finite lists of nonnegative rational coefficients. The checker in Section 11 implements this direction. Such a failure suffices to produce a drive strictly cheaper than $k$, even though reaching an exact Floquet multiplier may require a continuous amplitude adjustment.
+
+\page{3 \quad Rotating and fixed quadrupoles}
+For uniform rotation $q=a e^{it}$ with $a>0$, the fibers split into blocks on $(u_n,v_{n-1})$ with diagonal $D_n,D_{n-1}$ and off-diagonal $-a$. For real $x$,
+\[
+ (x^2+k)((x-1)^2+k)=k+(x(x-1)+k)^2 .
+\]
+At $a=\sqrt k$ there is contact at $\nu=t_0=(1-\sqrt{1-4k})/2$ in block zero. The corresponding mode has constant Fourier amplitudes $(\sqrt{1-t_0},\sqrt{t_0})$ in that block. For
+\[
+ 0<a^2-k<\min\{k^2,(1/4-k)^2\}
+\]
+the equation in block zero has two different solutions $\nu\in(0,1/2)$, since $\nu(1-\nu)=k\pm\sqrt{a^2-k}$ with both right sides in $(0,1/4)$. Thus for $a$ sufficiently close to $\sqrt k$ from above, the two conjugate pairs exhaust the four multipliers and every motion is bounded. This last statement suffices to compare the infima of the two notions of confinement.
+
+\subt{Fixed axes}
+If $q$ has constant phase up to sign, the real equations split after a constant rotation. For each scalar channel a necessary condition for a nonpositive fiber is
+\[
+ \norm{w'}_2^2+k\norm w_2^2
+ \le \norm q_2\sqrt{\Var(w^2)}
+\]
+with $w$ the nonzero modulus of the scalar test function, by the derivative estimate for the modulus. Let $G$ be the real mean-zero primitive of $w^2-\av{w^2}$. Then
+\[
+ \Var(w^2)=-2\av{Gww'}\le2\norm{w'}_2\sqrt{\av{G^2w^2}},
+ \quad
+ \av{G^2w^2}=\av{G^2}\av{w^2}\le\Var(w^2)\av{w^2}.
+\]
+The identity uses $\av{G^2G'}=0$, and the inequality is Wirtinger's. Hence the necessary condition implies $\norm q_2\ge\sqrt k$. This argument allows arbitrary higher harmonics in the scalar amplitude.
+\page{4 \quad Two general lower bounds}
+\subt{Peak budget}
+Let $a=\norm q_\infty$ and let $f$ be a normalized two-component test function, in real coordinates complexified. Split it orthogonally into a constant and a zero-average function. On their normalized span the compression of $Q/a$ has the form
+\[
+ \begin{pmatrix}0&b\\\bar b&d\end{pmatrix},\qquad |b|^2\le1-d,\quad |b|\le1 .
+\]
+This follows from zero mean and the operator norm bound. We assume $a>0$. If a component vanishes we can extend the span arbitrarily by a normalized function of the missing type. The kinetic part on these vectors is bounded below by $\diag(D_0,D_{-1})$. If $a<\sqrt k$, then $a^2<D_0D_{-1}$ and $a<D_{-1}$. The compressed determinant is at least
+\[
+ D_0D_{-1}-aD_0(1-|b|^2)-a^2|b|^2>0.
+\]
+Therefore no kernel is possible. Rotation attains the peak threshold $\sqrt k$.
+
+\subt{Mean-square budget}
+The operator $D^{-1/2} q D^{-1/2}$ must have norm at least one in any fiber with a nonpositive direction. Its Hilbert--Schmidt norm squared is
+\[
+ \sum_{m\ne0}|q_m|^2 \sum_{n\in\Z}\frac1{D_nD_{n+m}}
+ =\sum_{m\ne0}\frac{2|q_m|^2}{m^2+4k}\sum_{n\in\Z}\frac1{D_n}.
+\]
+Indeed the inner summand decomposes into $[(1-2x/m)/(x^2+k)+(1+2(x+m)/m)/((x+m)^2+k)]/(m^2+4k)$ with $x=n+\nu$. The linear numerators cancel upon symmetric summation. The remaining sum is maximized at $\nu=0$, by periodizing $(x^2+k)^{-1}$ whose Fourier transform at integers is $\pi e^{-2\pi\sqrt k\,|n|}/\sqrt k$ (residues). Summing the geometric series gives
+\[
+ \frac{\sqrt k(1+4k)\tanh(\pi\sqrt k)}{2\pi}\ \le\ P(k)\le k .
+\]
+The Hilbert--Schmidt estimate loses information about which singular vectors can share a large norm.
+
+\page{5 \quad Global bound for one harmonic}
+Let $q=a e^{it}+b e^{-it}$, with complex coefficients of squared moduli summing to $k$. We show that every fiber is positive except for pure rotations at contact. This implies exclusion for every smaller cost by convexity with the zero drive.
+
+The Fourier matrix splits into two doubly infinite chains, each indexed by $n\in\Z$ with alternating $u$ and $v$ coordinates. Diagonal entries are $D_n$ and the edge magnitudes alternate between $|a|,|b|$. At the central site write the square of the edge magnitude towards $-1$ as $kx$, that towards $+1$ as $k(1-x)$, with $0\le x\le1$.
+
+Put $d(s)=(1+s)^2+k$, $L(s)=(2+s)^2-1/2$ and
+\[
+ A(s)=d(s)\big(d(s)L(s)-k\big).
+\]
+The tail $n\ge2$ is bounded below by $L(\nu)$, since its edge part has norm at most $|a|+|b|\le\sqrt{2k}$ and $k-\sqrt{2k}\ge-1/2$. Similarly the left tail is bounded below by $L(-\nu)$. Both tails are strictly positive. The next two effective diagonal entries at $\pm1$ are at least
+\[
+ d(-\nu)-k(1-x)/L(-\nu),\qquad d(\nu)-kx/L(\nu).
+\]
+These are positive since $L(\pm\nu)\ge7/4$ and $d(\pm\nu)>k$. Eliminate them too. The final diagonal entry is bounded below by
+\[
+ x\delta_-+(1-x)\delta_+
+      -k^2x(1-x)\left(\frac1{A(-\nu)}+\frac1{A(\nu)}\right),
+ \qquad
+ \delta_\pm=D_0-\frac k{d(\pm\nu)} .
+\]
+For instance the extra subtraction on the left beyond $kx/d(-\nu)$ is at most $k^2x(1-x)/A(-\nu)$, by taking a common denominator. Section 3 gives $\delta_-\ge0$ and
+$\delta_+=(\nu(1+\nu)+k)^2/d(\nu)>0$.
+
+\subt{The remaining scalar estimate}
+In this range
+\[
+ \delta_+> k^2\big(A(-\nu)^{-1}+A(\nu)^{-1}\big).
+\]
+Thus every genuinely mixed drive gives strict positivity. The direct check follows on the next page.
+
+\page{6 \quad Polynomial check and neighborhood of rotation}
+For the last estimate in Section 5 the difference after clearing the positive denominators is
+\[
+ (\nu(1+\nu)+k)^2A(-\nu)A(\nu)
+  -d(\nu)k^2\left(A(-\nu)+A(\nu)\right).
+\]
+Substitute $\nu=X/(2+2X)$, $k=Y/(4+4Y)$. The reduced numerator, with denominator positive, has degrees $(16,6)$ and 116 nonzero coefficients, all positive. At $X=0$ the numerator is nonzero for $Y>0$, and as $X\to\infty$ the degrees in $X$ of numerator and denominator coincide. This proves the estimate also at $\nu=0,1/2$. The script \texttt{algebra.py} carries out this exact finite expansion.
+
+\subt{Local result allowing arbitrary harmonics}
+At each fixed $0<k<1/4$ there is an $L^2$ neighborhood of each candidate rotating minimizer $q=\sqrt k e^{i(t+\theta)}$ in which no drive of smaller cost can have a bounded mode. The same holds with reversed rotation. We give the second variation, since this neighborhood restriction is on the waveform itself and permits unbounded peak amplitudes.
+
+Normalize to cost $k$ by scaling and remove the phase of $q_1$. Write
+\[
+ q_1=\sqrt{k-\sum_{j\ne0}|h_j|^2},\quad
+ q_{1+j}=h_j\quad (j\ne0),\qquad h_{-1}=0.
+\]
+At $h=0$ the only zero for $\nu\in[0,1/2]$ is simple in the fiber at $\nu=t_0$. All other frequencies away from any neighborhood of $t_0$ are harmless by compactness. Near this contact take the Schur complement onto the unit kernel vector of Section 3, eliminating its orthogonal complement. That complement has a gap and controls the $H^1$ norm there, by the diagonal growth of the blocks. All terms depend real analytically on $\nu,h$, including the inverse on the complement by the Neumann series in the form norm. The $L^2$ perturbation bound in this norm follows from $H^1\subset L^\infty$ on the circle.
+
+The quadratic term in $\nu-t_0$ is $(1-2t_0)^2(\nu-t_0)^2$, from the determinant in Section 3 and the other eigenvalue one. There is no mixed term with $h$, as the linear waveform change leaves the central block and the frequency perturbation stays in that block.
+
+\page{7 \quad A positive second variation}
+In this section put $t=t_0$, $d_n=n^2+(2n+1)t$ and
+\[
+ \Delta_n=d_nd_{n-1}-k=n^2(n+2t-1)^2 .
+\]
+In block $n\ne0$ the linear waveform change applied to the contact vector gives
+$-(\sqrt t\,h_n,\sqrt{1-t}\,\bar h_{-n})^{\mathsf T}$.
+The inverse block there has diagonal $d_{n-1},d_n$ and off-diagonal $\sqrt k$, divided by $\Delta_n$. The reduction in $q_1$ contributes $+\sum |h_n|^2$ to the quadratic term. Hence the quadratic form on a pair $h_j,h_{-j}$ for $j>0$ is
+\[
+ (1-C_j)|h_j|^2+(1-C_{-j})|h_{-j}|^2
+       -2B_j\operatorname{Re}(h_jh_{-j}),
+\]
+where
+\[
+ C_j=\frac{t d_{j-1}}{\Delta_j}
+       +\frac{(1-t)d_{-j}}{\Delta_{-j}},\qquad
+ B_j=k(\Delta_j^{-1}+\Delta_{-j}^{-1}).
+\]
+For $j=1$ only $h_1$ is allowed and $C_1=1/2$. For $j=2$ both row gaps $1-C_{\pm 2}-B_2$ are strictly positive. With $X=2t/(1-2t)>0$ and common denominator $4(2X+1)^2(2X+3)^2$, their numerators for the negative and positive indices respectively are
+\begin{align*}
+ &X(X+2)(36X^2+72X+29),\\
+ &52X^4+208X^3+289X^2+162X+32 .
+\end{align*}
+The script \texttt{algebra.py} checks these identities.
+
+For $|n|\ge3$ both diagonal entries of the original block are at least $4$. The inverse has norm at most $2/7$, and the sum of squared lengths of the linear changes over both blocks is $|h_n|^2+|h_{-n}|^2$. Hence those pairs retain at least $5/7$ of their original squared norm. This proves coercivity at fixed $k$, so the Taylor remainder cannot change the local conclusion. Scaling down from the cost sphere adds a positive fraction of the free form.
+
+The gap for the negative second index degenerates as $k\downarrow0$. For global optimality at small $k$ we use a different reduction.
+\page{8 \quad Global reduction for weak repulsion}
+We prove that for all sufficiently small $k>0$, every drive with a bounded mode costs at least $k$. Suppose a sequence of counterexamples exists, and set $\epsilon=\sqrt k\downarrow0$. Scale the drives up to cost $k$, so each has a strictly negative direction at some $0\le\nu\le1/2$. Replace all Fourier coefficients of both test functions and of the drive by their absolute values. This does not raise the form, as follows from the triangle inequality (the $H^1$ coefficients are absolutely summable).
+
+Write the drive as $\epsilon q$ in this section and the next two, with $q_0=0$, $\sum |q_n|^2=1$ and $q_n\ge0$. Let $U$ denote the off-diagonal multiplication matrix with entries $q,\bar q$, in this order. Subscript 0 denotes the two-dimensional constant sector, and $H$ the remaining Fourier modes. The latter free diagonal $D_H$ controls $H^1$ uniformly since $|n+\nu|\ge|n|/2$ for $n\ne0$. Hence $D_H-\epsilon U_{HH}$ is positive for small $\epsilon$, uniformly for all these drives. The Schur complement on constants is
+\begin{align*}
+ S&=(\epsilon^2+\nu^2)I-
+   \epsilon^2 U_{0H}(D_H-\epsilon U_{HH})^{-1}U_{H0}\\
+  &=(\epsilon^2+\nu^2)I-
+     \epsilon^2(C_2+\epsilon C_3+\epsilon^2 C_4+O(\epsilon^3)),\\
+ C_j&=U_{0H}D_H^{-1}(U_{HH}D_H^{-1})^{j-2}U_{H0}.
+\end{align*}
+The remainder is uniform by the form norm bound in Section 6. The form $S$ has a negative direction.
+
+Put $\eta^2=\sum_{|n|\ge2}|q_n|^2$. The diagonal entries of $C_2$ are $\sum_{n\ne0}|q_n|^2/D_{\mp n}$ respectively, and the off-diagonal entries vanish. At $\nu=0$ they are at most $1-3\eta^2/4$, and changing $\nu$ adds at most $O(\nu)$ by uniform differentiation of the denominators. Also $C_3=O(\eta)$ since three unit steps cannot return to zero. Indeed its trilinear form is uniformly bounded and every nonzero term involves the tail. The negative direction therefore implies
+\[
+ \nu^2+\tfrac34\epsilon^2\eta^2
+ \le C(\epsilon^2\nu+\epsilon^3\eta+\epsilon^4).
+\]
+Young's inequality gives $\nu=O(\epsilon^2)$ and $\eta=O(\epsilon)$.
+
+\page{9 \quad Resolving the two first harmonics}
+Write $\nu=\epsilon^2\tau$, $q_n=\epsilon h_n$ for $|n|\ge2$, and
+\[
+ (q_1,q_{-1})=\sqrt{1-\epsilon^2\norm h_2^2}\,(a,b),
+ \qquad a,b\ge0,\quad a^2+b^2=1 .
+\]
+Both $\tau$ and the sequence norm $\norm h_2$ are bounded. Define
+\[
+ p=ab,\quad \Delta=a^2-b^2,\quad
+ E(h)=\sum_{|n|\ge2}(1-n^{-2})|h_n|^2,\quad
+ F=(a^2+p/2)h_2+(b^2+p/2)h_{-2}.
+\]
+Then
+\[
+ \frac{S}{\epsilon^4}
+ =\left(1+\tau^2+E(h)-p^2/2\right)I
+   -\begin{pmatrix}2\tau\Delta&F\\F&-2\tau\Delta\end{pmatrix}
+   +O(\epsilon).
+\]
+Indeed $C_2$ gives $1+\epsilon^2(-1\pm2\tau\Delta-E(h))$ on the diagonal up to $O(\epsilon^4)$. The first term of $C_3$ has off-diagonal $\epsilon F$. To see the coefficients, set the large-frequency inverse entries to $1/n^2$ at $\epsilon=0$. The path through nonzero integers $i,j$ has weight $q_{-i}q_{j-i}q_j/(ij)^2$. Exactly one step must contribute a tail coefficient to first order. The possible steps are then permutations of $1,1,-2$ or $-1,-1,2$ in the actual signed displacements. Finally $C_4$ gives $p^2/2$ on each diagonal, since the middle frequency must be $2$ or $-2$ and each contributes $p^2/4$. The short path sums are checked independently in \texttt{algebra.py}.
+
+All expansions here have bounded remainders on bounded sets of $\tau,h$ at small $\epsilon$. Locally they are real analytic, including at $\epsilon=0$ after division by $\epsilon^4$. Indeed the free diagonal inverse and the Schur inverse have convergent norm expansions, the subtracted terms of orders below four vanish identically, and normalization uses the positive square root near one. This also gives convergence of two derivatives near the rotating contact, in the real sequence space allowing signed perturbations of $h$.
+
+\page{10 \quad A uniform local conclusion}
+For a real unit vector $(c,d)$ set $m=c^2-d^2$, $s=2cd$ so $m^2+s^2=1$. The leading quadratic evaluation in Section 9 is the following sum of nonnegative terms:
+\begin{align*}
+ &(\tau-\Delta m)^2+
+ \tfrac34\norm{(h_2,h_{-2})-\tfrac23sL}_2^2
+ +\sum_{|n|\ge3}(1-n^{-2})h_n^2\\
+ &\hspace{20mm} +\tfrac72 p^2 m^2+\frac{2-p}{3}s^2 ,
+ \qquad L=(a^2+p/2,b^2+p/2).
+\end{align*}
+This follows by completing squares, with $\norm L_2^2=1+p-3p^2/2$. The entries are real after the Fourier replacement in Section 8.
+
+In a sequence with negative evaluations all terms must tend to zero. Thus $s,p,\norm h_2\to0$, $|m|\to1$ and $\tau-\Delta m\to0$. Since $\tau\ge0$, after subselection either $a,m,\tau\to1$ or $b,-m,\tau\to1$. Conjugating the drive exchanges the two components and reverses its Fourier indices, reducing to the first case.
+
+\subt{Why the small remainder cannot supply a counterexample}
+Use local real coordinates $b,\tau,h,d$, taking $a=\sqrt{1-b^2}$ and $c=\sqrt{1-d^2}$ after an overall sign choice. At $(0,1,0,0)$ the displayed sum has coercive Hessian. Indeed its quadratic part controls $b^2$, $d^2$, $(\tau-1)^2$, the tail from $|n|\ge3$, and $(h_2-4d/3)^2+h_{-2}^2$. This implies control of the full squared norm of the perturbation.
+
+By continuity of the Hessian in operator norm, the exact rescaled evaluation for small $\epsilon$ is uniformly strictly convex on a fixed small ball about this point. It has value zero and vanishing first derivatives at
+\[
+ b=0,\qquad \tau=t_0/\epsilon^2,\qquad h=0,\qquad d=0 .
+\]
+Indeed at this rotating contact the full kernel projects to the first constant component. The derivative of its Schur evaluation equals the derivative of the full form evaluated on the minimizing lift, since the high components are stationary. A change of $b,h$ has no first-order coefficient at drive frequency one, and the frequency derivative vanishes by the double root in Section 3. The vector derivative vanishes because the projected vector lies in the kernel. As $t_0/\epsilon^2\to1$, strict convexity gives nonnegativity on that ball, a contradiction. The argument gives existence of a small-$k$ interval without an explicit endpoint.
+\page{11 \quad Checks beyond uniform rotation}
+\subt{Two near-threshold designs}
+Take $k=4/25$, $q=a e^{it}+b e^{-it}$ with $a=398/1000$.
+\begin{itemize}
+\item For $b=38/1000$ the cost is $0.159848$ while the peak is $0.436$. Section 5 excludes all bounded modes. Independently, the script \texttt{elliptic.py} proves positivity on 81 subintervals covering $[0,1/2]$.
+\item For $b=60/1000$ the cost is $0.162004$. The same script verifies positive forms at $\nu=0,1/2$ and a negative direction at $\nu=193/1000$. Continuity gives two distinct interior frequencies. Together with their conjugates this gives four distinct multipliers of modulus one, so every motion is bounded.
+\end{itemize}
+These calculations use rational arithmetic. Keep indices $-4,\ldots,4$ of each chain. At the two discarded ends the diagonal entries are at least $(9/2)^2+k$, and the norm of the edge part is at most $a+b$. Elimination of each discarded half-chain therefore subtracts at most the squared connecting weight divided by $(9/2)^2+k-a-b$ at its endpoint. On a frequency interval take the minimum of each retained diagonal entry separately. Strictly positive pivots certify positivity of each reduced matrix. The negative direction in the second example uses the finite matrix with no tail correction. Its determinant is negative, so some vector there, extended by zeros, has negative form. The illustration on page one uses a larger floating-point truncation.
+
+\subt{Counterexample checker}
+For finite lists $u_i,v_j$ of nonnegative rational Fourier coefficients, form
+\[
+ c_m=\sum_{i-j=m}u_i v_j,\qquad m\ne0.
+\]
+The script \texttt{check.py} verifies $k\sum c_m^2>E_\nu(u)E_\nu(v)$ exactly in challenge mode. The five comparison examples use a larger budget $1.06k$ in place of $k$. They demonstrate a strict upper-bound certificate with several drive harmonics. None beats rotation. The controls check them by independent polynomial multiplication and reject equality, inflated budgets in challenge mode and other malformed or losing trials.
+
+The diagnostic \texttt{cross.py} also integrates the real equations for both elliptic examples and checks the Schur expansions numerically. No strict failure of the proposed inequality is known to us. The results leave open drives with varying axes, several harmonics and mean square below $k$ at intermediate or large $k<1/4$.
+
+\page{12 \quad Related work and scope}
+\begin{enumerate}
+\item A.\ Carey, L.\ Barnett, R.\ Hart, A.\ Klales, A.\ Kurmus and L.\ Deslauriers,
+\href{https://arxiv.org/abs/2504.04095v1}{The asymmetric rotating saddle potential as a mechanical analog to the RF Paul trap}. Their Eq.\ (5) gives the complex rotating-saddle equation. With their time $\tau=t/2$, their constant coefficient is $-4k$ in our notation and their rotating coefficient $2q$ is four times our rotation amplitude. See Eq.\ (7) for characteristic exponents and the discussion of negative asymmetry. This supplies the direct mechanical motivation.
+\item O.\ N.\ Kirillov,
+\href{https://arxiv.org/abs/1012.0892v1}{Brouwer's problem on a heavy particle in a rotating vessel: wave propagation, ion traps, and rotor dynamics}. See the rotating-vessel stability problem and its connection to ion traps.
+\item O.\ Sund and A.\ W.\ Schell,
+\href{https://arxiv.org/abs/2406.13467v1}{Simulation of sympathetic cooling efficiency in a linear Paul trap driven by alternative waveforms}. This investigates waveform dependence in a cooling problem.
+\item P.\ V.\ Paraguass\'u, L.\ Abrah\~ao, D.\ Tandeitnik, D.\ Mart\'inez-Tibaduiza, A.\ Z.\ Khoury and T.\ Guerreiro,
+\href{https://arxiv.org/abs/2605.00724v1}{All-optical saddle trap as a platform for mesoscopic quantum experiments}. This considers a rotating optical saddle and quantum dynamics.
+\end{enumerate}
+
+We have not located the sharp mean-square optimization over general zero-average complex drives in these sources. The uniform circular drive and its stability boundaries are established background. Our proposed results concern its comparison with other waveforms. The exact orbit condition is linear and idealized. Effects of drag, finite trap aperture, nonlinear restoring forces and limits on voltage slew rates are outside this model. A force gradient squared is the cost functional specified here. Electrical power consumption in an apparatus would also depend on its circuitry.
+
+\subt{Credit and reproducibility}
+Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST) contributed equally as proposers, including supervision and computing resources. OpenAI Codex (gpt-6.3-astra high) assisted with research, derivations, computations, checks, graphics and writing. The archive includes the verification programs, figure source, audit, development record and licenses. The analytic claims require independent mathematical review.
+\end{document}
